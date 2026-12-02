@@ -1,4 +1,4 @@
-# CTF 10 — Ethical Hacking Walkthrough
+# CTF 10 Ethical Hacking Walkthrough
 
 **Author:** Kriti Bhatia  
 **Student Number:** 32146164  
