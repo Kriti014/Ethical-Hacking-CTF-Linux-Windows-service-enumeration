@@ -38,7 +38,7 @@ ip a
 - `ip` — Linux networking command used to view and manage network interfaces.
 - `a` — Short for `address`; displays IP addresses assigned to network interfaces.
 
-![Kali attacker IP address discovery](images/01-network-discovery-ip-a.png)
+![Kali attacker IP address discovery](screenshots/01-network-discovery-ip-a.png)
 
 **Figure 1 — Using `ip a` to confirm the Kali attacker IP address.**
 
@@ -54,7 +54,8 @@ sudo arp-scan --localnet
 - `arp-scan` — Sends ARP requests to discover devices on the local network.
 - `--localnet` — Scans the local subnet for connected hosts.
 
-![Target machine discovery using ARP scan](images/02-network-discovery-arp-scan.png)
+![Target machine discovery using ARP scan](screenshots/02-nmap-service-os-scan.png)
+
 
 **Figure 2 — Using `arp-scan --localnet` to identify the CTF 10 target machine.**
 
@@ -77,7 +78,7 @@ nmap -A 192.168.59.155
 - `-A` — Enables aggressive scanning, including service version detection, operating-system detection, script scanning, and traceroute.
 - `192.168.59.155` — Target machine IP address.
 
-![Aggressive Nmap scan of CTF 10](images/03-nmap-aggressive-scan.png)
+![Aggressive Nmap scan of CTF 10](screenshots/03-nmap-aggressive-scan.png)
 
 **Figure 3 — Aggressive Nmap scan identifying open ports and services.**
 
@@ -108,13 +109,14 @@ nikto -host http://192.168.59.155
 - `-host` — Specifies the target host or URL.
 - `http://192.168.59.155` — Web service running on the target machine.
 
-![Nikto web vulnerability scan](images/04-nikto-web-scan.png)
+![Nikto web vulnerability scan](screenshots/04-nikto-web-scan.png
+)
 
 **Figure 4 — Nikto scan identifying Apache version information and missing security headers.**
 
 I then visited the target website and examined the page for useful clues.
 
-![Target website hint](images/05-target-website-hint.png)
+![Target website hint](screenshots/05-target-website-hint.png)
 
 **Figure 5 — Target website hint revealing the password `2026`.**
 
@@ -149,7 +151,7 @@ sqlmap -u http://192.168.59.155/page.php?id1=1 --batch
 - `http://192.168.59.155/page.php?id1=1` — Target web page and parameter being tested.
 - `--batch` — Runs SQLmap non-interactively and automatically selects default responses.
 
-![SQLmap SQL injection testing](images/06-sqlmap-injection-test.png)
+![SQLmap SQL injection testing](screenshots/06-sqlmap-injection-test.png)
 
 **Figure 6 — SQLmap test against the target web application.**
 
@@ -172,11 +174,11 @@ enum4linux 192.168.59.155
 
 I used the password deduced from the website hint during this stage.
 
-![Enum4linux user enumeration](images/07-enum4linux-users.png)
+![Enum4linux user enumeration](screenshots/07-enum4linux-users.png)
 
 **Figure 7 — Enum4linux output revealing target users.**
 
-![Additional Enum4linux enumeration](images/08-enum4linux-services.png)
+![Additional Enum4linux enumeration](screenshots/08-enum4linux-services.png)
 
 **Figure 8 — Additional Enum4linux output showing Windows and Samba service information.**
 
@@ -205,7 +207,7 @@ smbclient -L \\\\192.168.59.155
 
 I used the password deduced from the website hint when prompted.
 
-![SMB share enumeration](images/09-smbclient-share-list.png)
+![SMB share enumeration](screenshots/09-smbclient-share-list.png)
 
 **Figure 9 — SMB share enumeration identifying the `wave` share.**
 
@@ -231,7 +233,7 @@ smbclient //192.168.59.155/wave -U aveng
 - `//192.168.59.155/wave` — Specifies the SMB server and share name.
 - `-U aveng` — Specifies the username used to authenticate.
 
-![Accessing the wave SMB share](images/10-smbclient-wave-access.png)
+![Accessing the wave SMB share](screenshots/10-smbclient-wave-access.png)
 
 **Figure 10 — Accessing the `wave` SMB share using the `aveng` username.**
 
@@ -287,7 +289,7 @@ ssh wavex@192.168.59.155
 - `@` — Separates the username from the host.
 - `192.168.59.155` — Target IP address.
 
-![SSH access as wavex](images/12-ssh-wavex-access.png)
+![SSH access as wavex](screenshots/12-ssh-wavex-access.png)
 
 **Figure 12 — Successful SSH connection to the target as `wavex`.**
 
@@ -321,7 +323,7 @@ find / -type f -perm -ug=rwx 2>/dev/null
 - `-perm -ug=rwx` — Finds files where the user or group has read, write, and execute permissions.
 - `2>/dev/null` — Suppresses permission-denied error messages.
 
-![Permission-based enumeration](images/13-permission-enumeration.png)
+![Permission-based enumeration](screenshots/13-permission-enumeration.png)
 
 **Figure 13 — Permission-based enumeration revealing `ififorget.sh` and another interesting file.**
 
@@ -349,7 +351,7 @@ cat <interesting-file>
 - `ls` — Lists directory contents.
 - `cat` — Displays the contents of a file.
 
-![Discovering aveng credentials](images/14-aveng-credentials-discovery.png)
+![Discovering aveng credentials](screenshots/14-aveng-credentials-discovery.png)
 
 **Figure 14 — Navigating the filesystem, inspecting an interesting file, and discovering credentials for `aveng`.**
 
@@ -380,7 +382,7 @@ sudo -l
 - `sudo` — Executes commands with elevated privileges.
 - `-l` — Lists the commands the current user is allowed to run with sudo.
 
-![Root access and final flag](images/15-root-access-final-flag.png)
+![Root access and final flag](screenshots/15-root-access-final-flag.png)
 
 **Figure 15 — Checking sudo privileges, gaining root access, and capturing the final flag.**
 
