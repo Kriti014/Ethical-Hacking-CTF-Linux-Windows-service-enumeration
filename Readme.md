@@ -1,8 +1,6 @@
 # CTF 10 Ethical Hacking Walkthrough
+This walkthrough documents my revision and practical approach to completing **CTF 10**. It shows how I identified the target, enumerated services, investigated web and database vulnerabilities, accessed SMB shares, obtained remote access, escalated privileges, and captured the final flag.
 
-**Author:** Kriti Bhatia  
-**Student Number:** 32146164  
-**Purpose:** Ethical hacking portfolio and revision walkthrough demonstrating network discovery, service enumeration, web vulnerability scanning, SQL injection testing, SMB enumeration, remote access, privilege escalation, and root-flag capture.
 
 ## Virtual Machines Used
 
@@ -266,7 +264,7 @@ echo "flag message" | base64 -d
 - `base64` — Base64 encoding and decoding utility.
 - `-d` — Decodes Base64-encoded data.
 
-![SMB files and Base64 decoding](images/11-base64-decoding.png)
+![SMB files and Base64 decoding](screenshots/11-base64-decoding.png)
 
 **Figure 11 — Listing and downloading SMB files, then decoding the Base64 message to reveal credentials.**
 
